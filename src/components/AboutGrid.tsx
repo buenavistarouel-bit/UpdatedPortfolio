@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { ArrowUpRight, MapPin } from '@/components/slab'
+import { ArrowUpRight, Cpu, GraduationCap, MapPin } from '@/components/slab'
 import { profile } from '@/data/profile'
 
 /**
@@ -14,20 +14,15 @@ import { profile } from '@/data/profile'
  * visual. Swap the marks below for your own (any square SVG/PNG in public/).
  */
 
-const N8N = { src: '/icons/ai/n8n.svg', name: 'n8n' }
-const ZAPIER = { src: '/icons/ai/zapier.svg', name: 'Zapier' }
-const DOCKER = { src: '/icons/ai/docker.svg', name: 'Docker' }
+const GHL = { src: '/icons/gohighlevel.png', name: 'GoHighLevel' }
 const CLAUDE = { src: '/icons/ai/claude-color.svg', name: 'Claude' }
-const CODEX = { src: '/icons/ai/codex.svg', name: 'Codex' }
-const GLM = { src: '/icons/ai/zhipu.svg', name: 'GLM' }
-const QWEN = { src: '/icons/ai/qwen.svg', name: 'Qwen' }
-const HERMES = { src: '/icons/ai/hermes.svg', name: 'Hermes' }
-const NAMECHEAP = { src: '/icons/ai/namecheap.svg', name: 'Namecheap' }
-const CLOUDFLARE = { src: '/icons/ai/cloudflare.svg', name: 'Cloudflare' }
+const VSCODE = { src: '/icons/vscode.svg', name: 'VS Code' }
 const GITHUB = { src: '/icons/ai/github.svg', name: 'GitHub' }
+const REACT = { src: '/icons/ai/react.svg', name: 'React' }
+const VITE = { src: '/icons/ai/vite.svg', name: 'Vite' }
 const GWS = { src: '/icons/googleworkspace.svg', name: 'Google Workspace' }
 const SLACK = { src: '/icons/ai/slack-color.svg', name: 'Slack' }
-const FIREFLIES = { src: '/icons/ai/fireflies.png', name: 'Fireflies' }
+const ZENDESK = { src: '/icons/zendesk.svg', name: 'Zendesk' }
 
 type Capability = {
   index: string
@@ -38,23 +33,23 @@ type Capability = {
 const CAPABILITIES: Capability[] = [
   {
     index: '01',
-    title: 'Your role 1',
-    marks: [N8N, ZAPIER, DOCKER],
+    title: 'Senior Team Manager & Client Success',
+    marks: [GWS, SLACK, ZENDESK],
   },
   {
     index: '02',
-    title: 'Your role 2',
-    marks: [CLAUDE, CODEX, GLM, QWEN, HERMES],
+    title: 'GoHighLevel CRM Automation',
+    marks: [GHL],
   },
   {
     index: '03',
-    title: 'Your role 3',
-    marks: [CLAUDE, CODEX, NAMECHEAP, CLOUDFLARE, GITHUB],
+    title: 'Vibe Coding with Claude Code',
+    marks: [CLAUDE, VSCODE, GITHUB],
   },
   {
     index: '04',
-    title: 'Your role 4',
-    marks: [GWS, SLACK, FIREFLIES],
+    title: 'AI-Assisted Web Builds',
+    marks: [CLAUDE, REACT, VITE],
   },
 ]
 
@@ -67,24 +62,23 @@ export default function AboutGrid() {
           {`Hi, I’m ${profile.firstName}.`}
         </h1>
         <p className="pgrid__lede">
-          PLACEHOLDER - tell me what to put here: one line on what you do.
+          Senior Team Manager and aspiring AI engineer. I lead support teams and build the
+          automations that take manual work off them.
         </p>
       </header>
 
       <div className="home__glass agrid__glass">
         <div className="agrid__copy">
           <p className="agrid__lead">
-            Your big statement goes here, in one or two lines.
-            <span> A softer second half that finishes the thought.</span>
+            Ten years of running support teams taught me where operations break.
+            <span> Now I build the automations that fix them.</span>
           </p>
 
           <p className="agrid__note">
-            <strong>Your company name</strong>, and{' '}
-            <a className="agrid__link" href="#">
-              your product
-            </a>{' '}
-            - PLACEHOLDER - tell me what to put here: two sentences on your company, what
-            you sell or build, and who it is for.
+            <strong>10+ years in BPO</strong>, leading teams of up to 30 for WEX, HP, Amazon,
+            AT&amp;T and Kaspersky, and promoted to Senior Team Manager on account results. I build
+            GoHighLevel workflows that cut manual work, and I am learning AI engineering with
+            Claude Code - this site is one of my first builds.
           </p>
 
           <ul className="agrid__caps" role="list">
@@ -112,12 +106,22 @@ export default function AboutGrid() {
           {/* One plate, two cells sharing a mark / title / meta anatomy. */}
           <div className="agrid__bar">
             <span className="agrid__cell">
-              <span className="agrid__cell-mark agrid__cell-mark--img">
-                <img src="/placeholders/badge.svg" alt="" loading="lazy" decoding="async" />
+              <span className="agrid__cell-mark agrid__cell-mark--blue">
+                <Cpu size={16} weight="fill" aria-hidden="true" />
               </span>
               <span className="agrid__cell-copy">
-                <span className="agrid__cell-title">Credential name</span>
-                <span className="agrid__cell-meta">Credential ID</span>
+                <span className="agrid__cell-title">Aspiring AI Engineer</span>
+                <span className="agrid__cell-meta">AI native builder</span>
+              </span>
+            </span>
+
+            <span className="agrid__cell">
+              <span className="agrid__cell-mark">
+                <GraduationCap size={16} weight="fill" aria-hidden="true" />
+              </span>
+              <span className="agrid__cell-copy">
+                <span className="agrid__cell-title">BS Information Technology</span>
+                <span className="agrid__cell-meta">Tarlac State University</span>
               </span>
             </span>
 
@@ -127,17 +131,22 @@ export default function AboutGrid() {
               </span>
               <span className="agrid__cell-copy">
                 <span className="agrid__cell-title">{profile.location}</span>
-                <span className="agrid__cell-meta">Timezone · working hours</span>
+                <span className="agrid__cell-meta">GMT+8 · Asia/Manila</span>
               </span>
             </span>
 
-            <a className="agrid__cell agrid__cell--wide" href="#">
+            <a
+              className="agrid__cell agrid__cell--link"
+              href="https://www.linkedin.com/in/rouel-buenavista-017247239/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span className="agrid__cell-mark agrid__cell-mark--plain">
-                <img src="/placeholders/logo.svg" alt="" loading="lazy" decoding="async" />
+                <img src="/icons/linkedin.svg" alt="" loading="lazy" decoding="async" />
               </span>
               <span className="agrid__cell-copy">
-                <span className="agrid__cell-title">Community or affiliation</span>
-                <span className="agrid__cell-meta">Your role there</span>
+                <span className="agrid__cell-title">Rockstar Coach of the Year</span>
+                <span className="agrid__cell-meta">Customer success coaching award</span>
               </span>
               <ArrowUpRight className="agrid__cell-go" size={15} weight="bold" aria-hidden="true" />
             </a>
@@ -146,8 +155,8 @@ export default function AboutGrid() {
 
         <div className="agrid__portrait">
           <img
-            src="/avatar.svg"
-            alt="Portrait placeholder"
+            src={profile.hero.portraitSrc}
+            alt={profile.hero.portraitAlt}
             loading="eager"
             decoding="async"
             width={400}

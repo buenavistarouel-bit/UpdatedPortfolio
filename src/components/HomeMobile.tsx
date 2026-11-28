@@ -48,10 +48,11 @@ export function HomeStats() {
 
 const TILES = [
   { n: '01', label: 'Projects', to: '/projects', title: 'PLACEHOLDER - projects headline', desc: 'Tell me what to put here.', img: '/placeholders/project-1.jpg' },
-  { n: '02', label: 'Services', to: '/services', title: 'PLACEHOLDER - services headline', desc: 'Tell me what to put here.', Icon: Stack },
-  { n: '03', label: 'Showcase', to: '/showcase', title: 'PLACEHOLDER - your flagship', desc: 'Tell me what to put here.', Icon: Coffee, accent: true },
-  { n: '04', label: 'Testimonials', to: '/testimonials', title: 'PLACEHOLDER - testimonials headline', desc: 'Tell me what to put here.', img: '/placeholders/testimonial-1.jpg' },
-  { n: '05', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: 'PLACEHOLDER - one line about you.', img: profile.avatarSrc },
+  { n: '02', label: 'AI Builds', to: '/projects', title: 'Apps I vibe code with Claude Code', desc: 'Like my RGB Library.', video: '/videos/vibe-code.mp4' },
+  { n: '03', label: 'Services', to: '/services', title: 'Funnels, GHL automation, CRM, sites and apps', desc: 'What I build for businesses that run on GHL.', Icon: Stack },
+  { n: '04', label: 'Showcase', to: '/showcase', title: 'PLACEHOLDER - your flagship', desc: 'Tell me what to put here.', Icon: Coffee, accent: true },
+  { n: '05', label: 'Testimonials', to: '/testimonials', title: 'PLACEHOLDER - testimonials headline', desc: 'Tell me what to put here.', img: '/placeholders/testimonial-1.jpg' },
+  { n: '06', label: 'About', to: '/about', title: `Hi, I'm ${profile.firstName}.`, desc: '10+ years leading BPO teams, now building automations with AI.', img: profile.avatarSrc },
 ] as const
 
 export function HomeExplore() {
@@ -62,9 +63,13 @@ export function HomeExplore() {
       </div>
       <ul className="htiles" role="list">
         {TILES.map((t) => (
-          <li key={t.to}>
+          <li key={t.n}>
             <Link to={t.to} className={`htile${'accent' in t && t.accent ? ' htile--accent' : ''}`}>
-              {'img' in t ? (
+              {'video' in t ? (
+                <span className="htile__media">
+                  <video className="htile__img" src={t.video} autoPlay muted loop playsInline preload="metadata" aria-hidden="true" />
+                </span>
+              ) : 'img' in t ? (
                 <span className="htile__media"><img className="htile__img" src={t.img} alt="" loading="lazy" /></span>
               ) : (
                 <span className="htile__media htile__glyph"><t.Icon size={52} weight="duotone" aria-hidden="true" /></span>

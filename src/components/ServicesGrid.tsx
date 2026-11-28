@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { MagnetStraight, Timer, Trophy, CheckCircle } from '@/components/slab'
+import { MapTrifold, Wrench, ChartLineUp, CheckCircle } from '@/components/slab'
 import type { Icon } from '@/components/slab'
 import Autopilot, { TOOLS } from '@/components/Autopilot'
 
@@ -30,24 +30,24 @@ type Stage = {
 const STAGES: Stage[] = [
   {
     index: '01',
-    label: 'Step 1',
-    body: 'PLACEHOLDER - one line on what happens in this step.',
-    Icon: MagnetStraight,
-    chips: ['Tag 1', 'Tag 2', 'Tag 3', 'Tag 4'],
+    label: 'Map',
+    body: 'I map where your leads come from and where they get lost, like an SOP.',
+    Icon: MapTrifold,
+    chips: ['Lead sources', 'Handoffs', 'Gaps'],
   },
   {
     index: '02',
-    label: 'Step 2',
-    body: 'PLACEHOLDER - one line on what happens in this step.',
-    Icon: Timer,
-    chips: ['Tag 1', 'Tag 2', 'Tag 3'],
+    label: 'Build',
+    body: 'Workflows capture, tag and follow up with every lead for you.',
+    Icon: Wrench,
+    chips: ['Workflows', 'Tags', 'Emails', 'Texts'],
   },
   {
     index: '03',
-    label: 'Step 3',
-    body: 'PLACEHOLDER - one line on the result the client gets.',
-    Icon: Trophy,
-    chips: ['Tag 1', 'Tag 2', 'Tag 3'],
+    label: 'Run',
+    body: 'I track the numbers and tune the system so bookings keep coming.',
+    Icon: ChartLineUp,
+    chips: ['KPIs', 'Pipeline', 'Calendar'],
   },
 ]
 
@@ -76,49 +76,46 @@ type Service = {
   bullets: string[]
 }
 
-const BULLETS = ['PLACEHOLDER benefit 1', 'PLACEHOLDER benefit 2', 'PLACEHOLDER benefit 3']
-const SERVICE_DESC = 'PLACEHOLDER - one line on this service.'
-
 const SERVICES: Service[] = [
   {
     index: '01',
-    title: 'Service One',
-    description: SERVICE_DESC,
-    chip: 'PLACEHOLDER',
+    title: 'AI-assisted Funnels',
+    description: 'Landing pages built to turn clicks into booked leads.',
+    chip: 'Lead-ready',
     logos: [GHL, REACT, TAILWIND],
-    bullets: BULLETS,
+    bullets: ['Clear pages with one next step', 'Forms that feed straight into your CRM', 'Built in GHL or as custom code'],
   },
   {
     index: '02',
-    title: 'Service Two',
-    description: SERVICE_DESC,
-    chip: 'PLACEHOLDER',
+    title: 'GHL Automation',
+    description: 'Follow-up that never forgets a lead.',
+    chip: 'Always on',
     logos: [GHL, N8N, OPENAI],
-    bullets: BULLETS,
+    bullets: ['Texts and emails sent on time', 'Leads tagged and routed automatically', 'Fewer manual tasks for your team'],
   },
   {
     index: '03',
-    title: 'Service Three',
-    description: SERVICE_DESC,
-    chip: 'PLACEHOLDER',
+    title: 'CRM Setup',
+    description: 'A CRM set up the way your team actually works.',
+    chip: 'Team-ready',
     logos: [GHL, GWS, SLACK],
-    bullets: BULLETS,
+    bullets: ['Pipelines that match your sales stages', 'Clean contacts and clear ownership', 'Simple SOPs so your team adopts it'],
   },
   {
     index: '04',
-    title: 'Service Four',
-    description: SERVICE_DESC,
-    chip: 'PLACEHOLDER',
+    title: 'Website',
+    description: 'A fast site you own outright.',
+    chip: 'Yours to keep',
     logos: [REACT, VITE, CLOUDFLARE],
-    bullets: BULLETS,
+    bullets: ['Looks right on phone and desktop', 'Hooks into your GHL forms', 'Code you can host anywhere'],
   },
   {
     index: '05',
-    title: 'Service Five',
-    description: SERVICE_DESC,
-    chip: 'PLACEHOLDER',
+    title: 'Apps',
+    description: 'Small tools that remove a daily headache.',
+    chip: 'Built with AI',
     logos: [CLAUDE_CODE, EXPO, CHROME],
-    bullets: BULLETS,
+    bullets: ['Internal tools for your team', 'Web apps and Chrome extensions', 'Shaped by how support teams work'],
   },
 ]
 
@@ -143,10 +140,10 @@ export default function ServicesGrid() {
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">Services</span>
         <h1 className="pgrid__title" id="services-title">
-          Your services headline, in one short line.
+          Automations, CRMs and pages that keep leads moving.
         </h1>
         <p className="pgrid__lede">
-          PLACEHOLDER - tell me what to put here: one line on what you offer.
+          Built by someone who ran support teams for 10+ years.
         </p>
       </header>
 
@@ -155,14 +152,14 @@ export default function ServicesGrid() {
             in order on the right with a signal running them. */}
         <div className="sgrid__method" aria-labelledby="method-title">
           <div className="sgrid__method-copy">
-            <span className="sgrid__method-eyebrow">Your Method</span>
+            <span className="sgrid__method-eyebrow">My method</span>
             <h2 className="sgrid__method-title" id="method-title">
-              One. Two. Three.
+              Map. Build. Run.
               <br />
-              <span>Your method, in three steps.</span>
+              <span>How I ran teams, now for your leads.</span>
             </h2>
             <p className="sgrid__method-sub">
-              PLACEHOLDER - one sentence on why your method works.
+              Ten years of SOPs and KPIs, now running your follow-up.
             </p>
           </div>
 
@@ -191,8 +188,8 @@ export default function ServicesGrid() {
         {/* Five cards, each carrying the marks of what it is built with. */}
         <div className="sgrid__offers">
           <div className="sgrid__offers-head">
-            <h2 className="sgrid__offers-title">Your services, listed.</h2>
-            <p className="sgrid__offers-sub">PLACEHOLDER - one short nudge.</p>
+            <h2 className="sgrid__offers-title">Pick what you need.</h2>
+            <p className="sgrid__offers-sub">One service or a full setup.</p>
           </div>
           <ul className="bento sgrid__services" role="list">
             {SERVICES.map((s) => (

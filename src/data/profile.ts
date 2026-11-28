@@ -10,7 +10,7 @@
  * other files in src/data/ and at the top of each view component.
  */
 
-import { Briefcase, SealCheck, Clock, type Icon } from '@/components/slab'
+import { Briefcase, UsersThree, Clock, type Icon } from '@/components/slab'
 
 export type SocialLink = {
   label: string
@@ -46,31 +46,32 @@ export type Profile = {
 }
 
 export const profile: Profile = {
-  name: 'Your Name',
-  firstName: 'Your Name',
-  handle: '@yourhandle',
-  role: 'PLACEHOLDER - your title',
-  avatarSrc: '/avatar.svg',
+  name: 'Rouel Buenavista',
+  firstName: 'Rouel',
+  handle: '@rouel017',
+  role: 'Senior Team Manager',
+  avatarSrc: '/rouel-avatar.webp',
   verifiedLabel: 'PLACEHOLDER - what the tick means (e.g. a certification)',
-  email: 'you@example.com',
-  location: 'PLACEHOLDER - your city or timezone',
+  email: 'buenavistarouel@gmail.com',
+  location: 'Tarlac, Philippines',
   // Pick any icon from https://phosphoricons.com and import it above.
   stats: [
-    { value: '0 yrs', label: 'PLACEHOLDER', Icon: Briefcase },
-    { value: '#000', label: 'PLACEHOLDER', Icon: SealCheck },
-    { value: 'GMT+0', label: 'PLACEHOLDER', Icon: Clock },
+    { value: '10+ yrs', label: 'BPO leadership', Icon: Briefcase },
+    { value: '30', label: 'Team members led', Icon: UsersThree },
+    { value: 'GMT+8', label: 'Philippines', Icon: Clock },
   ],
   // The intro types this line, then flies it into the Home headline.
   // Keep it short: two halves, 5-8 words total.
-  displayName: { line1: 'Your headline here.', line2: 'Keep it short.' },
+  displayName: { line1: 'I lead teams.', line2: 'Now I automate the work.' },
   hero: {
-    body: 'PLACEHOLDER - one line on what you do and who you do it for.',
-    portraitSrc: '/avatar.svg',
-    portraitAlt: 'Portrait placeholder',
+    body: 'Senior Team Manager with 10+ years in BPO, building GoHighLevel automations and learning AI engineering to take manual work off support teams.',
+    portraitSrc: '/rouel-portrait.webp',
+    portraitAlt: 'Rouel Buenavista',
   },
   socials: [
-    { label: 'Facebook profile', href: '#', iconPath: '/icons/facebook.svg' },
-    { label: 'LinkedIn profile', href: '#', iconPath: '/icons/linkedin.svg' },
-    { label: 'Discord profile', href: '#', iconPath: '/icons/discord.svg' },
+    { label: 'Facebook profile', href: 'https://www.facebook.com/rouel017', iconPath: '/icons/facebook.svg' },
+    { label: 'LinkedIn profile', href: 'https://www.linkedin.com/in/rouel-buenavista-017247239/', iconPath: '/icons/linkedin.svg' },
+    { label: 'Email me', href: 'mailto:buenavistarouel@gmail.com', iconPath: '/icons/gmail.svg' },
+    { label: 'GitHub profile', href: 'https://github.com/buenavistarouel-bit', iconPath: '/icons/ai/github.svg' },
   ],
 }

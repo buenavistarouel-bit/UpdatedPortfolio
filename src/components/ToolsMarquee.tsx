@@ -49,6 +49,9 @@ export const tools: Tool[] = [
   { name: 'Zendesk',              iconPath: '/icons/zendesk.svg',         color: '#03363D' },
   { name: 'Intercom',             iconPath: '/icons/intercom.svg',        color: '#1F8DED' },
   { name: 'Slack',                iconPath: '/icons/slack.svg',           color: '#611F69' },
+  { name: 'GitHub',               iconPath: '/icons/ai/github.svg' },
+  { name: 'React',                iconPath: '/icons/ai/react.svg' },
+  { name: 'Vite',                 iconPath: '/icons/ai/vite.svg' },
 ]
 
 export default function ToolsMarquee() {

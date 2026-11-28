@@ -427,3 +427,60 @@
   .bento__badge-tag, .bento__review-work { font-size: 12px; }
   .bento__review-role { font-size: 12.5px; }
 }
+
+/* ---------- Focus card firework ----------
+   On hover the rocket shakes and launches, rays and sparks burst out, and
+   eight tool tiles fly out on a ring around the badge. */
+:root { --fw-gold: #E9B44C; --fw-teal: #43BFA0; }
+.bento__card--creds, .bento__card--creds .bento__media { overflow: visible; }
+.bento__card--creds:is(:hover, :focus-visible) { z-index: 5; }
+.bento__card--creds .bento__badge-ring { --fw-r: clamp(60px, min(6.4vw, 12vh), 116px); --fw-tile: clamp(26px, 2.3vw, 40px); --fw-ease: cubic-bezier(.12, .9, .22, 1.12); position: relative; }
+.bento__card--creds .bento__desc, .bento__card--creds .bento__badge-tag { transition: opacity var(--dur-fast) var(--ease-out); }
+.bento__card--creds:is(:hover, :focus-visible) .bento__badge-tag { opacity: 0; }
+.bento__card--creds:is(:hover, :focus-visible) .bento__desc { opacity: 0; transition-delay: 0.22s; }
+.bento__fw-icon { display: grid; place-items: center; }
+.bento__card--creds:is(:hover, :focus-visible) .bento__fw-icon { animation: fw-launch .72s var(--ease-out) both; }
+.bento__fw-ray, .bento__fw-spark, .bento__fw-tile { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.bento__fw-ray, .bento__fw-spark { opacity: 0; z-index: 1; }
+.bento__fw-ray { width: 5px; height: calc(var(--fw-r) * .36); margin: calc(var(--fw-r) * -.18) 0 0 -2.5px; border-radius: 50%; background: var(--fw-gold); }
+.bento__fw-ray:nth-of-type(2n) { background: var(--fw-teal); }
+.bento__card--creds:is(:hover, :focus-visible) .bento__fw-ray { animation: fw-ray .76s cubic-bezier(.12, .8, .3, 1) .3s both; }
+.bento__fw-spark { width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: var(--fw-gold); }
+.bento__card--creds:is(:hover, :focus-visible) .bento__fw-spark { animation: fw-spark 1.15s cubic-bezier(.1, .7, .3, 1) .34s both; }
+.bento__fw-tile { display: grid; place-items: center; width: var(--fw-tile); height: var(--fw-tile); margin: calc(var(--fw-tile) / -2) 0 0 calc(var(--fw-tile) / -2); border-radius: 24%; background: var(--white); box-shadow: inset 0 0 0 1px var(--line-strong), 0 6px 14px -6px #060c1a80; opacity: 0; z-index: 2; transform: rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))) scale(.2); transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out); }
+.bento__fw-tile img { width: 62%; height: 62%; object-fit: contain; }
+.bento__card--creds:is(:hover, :focus-visible) .bento__fw-tile { opacity: 1; transform: rotate(var(--a)) translateY(calc(var(--fw-r) * -1 * var(--k))) rotate(calc(-1 * var(--a))) scale(1); transition: transform .62s var(--fw-ease) calc(.31s + var(--i) * 12ms), opacity 90ms linear calc(.31s + var(--i) * 12ms); }
+[data-theme="dark"] .bento__fw-tile { background: var(--plate); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 6px 14px -6px rgba(0, 0, 0, 0.7); }
+html[data-perf] .bento__fw-ray, html[data-perf] .bento__fw-spark { display: none; }
+@keyframes fw-launch {
+  0% { transform: none; }
+  12% { transform: scale(.84) rotate(-9deg); }
+  22% { transform: scale(.84) rotate(9deg); }
+  32% { transform: scale(.82) rotate(-7deg); }
+  40% { transform: scale(.8) rotate(0deg); }
+  52% { transform: translateY(-26%) scale(1.26); }
+  100% { transform: none; }
+}
+@keyframes fw-ray {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--fw-r) * -.4)) scaleY(.15); }
+  14% { opacity: 1; }
+  55% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--fw-r) * -1.5 * var(--k))) scaleY(1); }
+}
+@keyframes fw-spark {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(0) rotate(calc(-1 * var(--a))) translateY(0); }
+  10% { opacity: 1; }
+  45% { opacity: 1; }
+  60% { opacity: .25; }
+  72% { opacity: .9; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--fw-r) * -1 * var(--k))) rotate(calc(-1 * var(--a))) translateY(22px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento__fw-ray, .bento__fw-spark { display: none; }
+  .bento__card--creds:is(:hover, :focus-visible) .bento__fw-icon { animation: none; }
+  .bento__fw-tile, .bento__card--creds:is(:hover, :focus-visible) .bento__fw-tile { transform: rotate(var(--a)) translateY(calc(var(--fw-r) * -1 * var(--k))) rotate(calc(-1 * var(--a))); transition: opacity var(--dur-fast) linear; }
+}
+
+/* ---------- AI Builds card: looping screen recording ---------- */
+.bento__video { display: flex; align-items: center; justify-content: center; }
+.bento__video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--line), 0 10px 24px -16px #060c1a73; background: var(--white); }

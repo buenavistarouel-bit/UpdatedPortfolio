@@ -1,11 +1,12 @@
 import type React from 'react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowUpRight,
   FolderOpen,
   User,
   Robot,
-  Medal,
+  RocketLaunch,
   Stack,
   Quotes,
   FunnelSimple,
@@ -13,10 +14,8 @@ import {
   AddressBook,
   Globe,
   AppWindow,
-  SealCheck,
 } from '@/components/slab'
 import { gymFunnel, bookingFunnel, websiteFunnel, type Funnel } from '@/data/funnels'
-import { aiStack, type StackNode } from '@/data/ai-stack'
 import { profile } from '@/data/profile'
 
 /**
@@ -35,11 +34,11 @@ const thumbSrc = (f: Funnel) =>
 const PROJECT_SHOTS = [gymFunnel[0], bookingFunnel[0], websiteFunnel[0], gymFunnel[1]].filter(Boolean)
 
 const OFFERS = [
-  { Icon: FunnelSimple, title: 'Service One', note: 'PLACEHOLDER one-liner' },
-  { Icon: Gear, title: 'Service Two', note: 'PLACEHOLDER one-liner' },
-  { Icon: AddressBook, title: 'Service Three', note: 'PLACEHOLDER one-liner' },
-  { Icon: Globe, title: 'Service Four', note: 'PLACEHOLDER one-liner' },
-  { Icon: AppWindow, title: 'Service Five', note: 'PLACEHOLDER one-liner' },
+  { Icon: FunnelSimple, title: 'AI-assisted Funnels', note: 'Landing pages built to turn clicks into booked leads.' },
+  { Icon: Gear, title: 'GHL Automation', note: 'Follow-up that never forgets a lead.' },
+  { Icon: AddressBook, title: 'CRM Setup', note: 'A CRM set up the way your team actually works.' },
+  { Icon: Globe, title: 'Website', note: 'A fast site you own outright.' },
+  { Icon: AppWindow, title: 'Apps', note: 'Small tools that remove a daily headache.' },
 ] as const
 
 const CLIENTS = [
@@ -49,12 +48,19 @@ const CLIENTS = [
 ]
 
 // Three photos of you, fanned. Small copies are fine - the fan shows them under 100px.
-const PHOTOS = [profile.avatarSrc, '/avatar.svg?2', '/avatar.svg?3']
+const PHOTOS = [profile.avatarSrc, profile.hero.portraitSrc, `${profile.avatarSrc}?3`]
 
-/** The AI systems as a flat list: every leaf of the Projects tree, in order. */
-const leaves = (n: StackNode): StackNode[] =>
-  n.children?.length ? n.children.flatMap(leaves) : [n]
-const AI_BUILDS = leaves(aiStack)
+// The tool tiles that burst out of the Focus badge on hover.
+const FOCUS_TOOLS = [
+  { name: 'Claude Code', src: '/icons/claude-code-logo.png' },
+  { name: 'Hermes', src: '/icons/ai/hermes.svg' },
+  { name: 'Codex', src: '/icons/ai/codex.svg' },
+  { name: 'Python', src: '/icons/ai/python.svg' },
+  { name: 'Kimi', src: '/icons/ai/kimi-color.svg' },
+  { name: 'Cursor', src: '/icons/ai/cursor.svg' },
+  { name: 'GLM', src: '/icons/ai/zhipu.svg' },
+  { name: 'Qwen', src: '/icons/ai/qwen.svg' },
+]
 
 function CardHead({
   Icon,
@@ -80,8 +86,6 @@ function CardHead({
 }
 
 export default function HomeBento() {
-  const half = Math.ceil(AI_BUILDS.length / 2)
-  const toolRows = [AI_BUILDS.slice(0, half), AI_BUILDS.slice(half)]
 
   return (
     <nav className="bento" aria-label="Explore the portfolio">
@@ -101,7 +105,7 @@ export default function HomeBento() {
 
       {/* About: a fanned stack of photos. */}
       <Link to="/about" className="bento__card bento__card--about">
-        <CardHead Icon={User} title="About" desc="PLACEHOLDER - one line about you." />
+        <CardHead Icon={User} title="About" desc="10+ years leading BPO teams, now building automations with AI." />
         <div className="bento__media bento__fan" aria-hidden="true">
           {PHOTOS.map((src, i) => (
             <span key={src} className="bento__photo" style={{ ['--i' as string]: i }}>
@@ -111,43 +115,54 @@ export default function HomeBento() {
         </div>
       </Link>
 
-      {/* AI builds: the systems from the Projects tree, two chip rows
-          scrolling against each other. */}
+      {/* AI builds: a screen recording of a vibe-coded app, looping muted. */}
       <Link to="/projects" className="bento__card bento__card--ai">
-        <CardHead Icon={Robot} title="AI Builds" desc="PLACEHOLDER - one line on your AI or side builds." />
-        <div className="bento__media bento__chips" aria-hidden="true">
-          {toolRows.map((row, r) => (
-            <div key={r} className="bento__chip-row" data-dir={r ? 'right' : 'left'}>
-              <div className="bento__chip-track">
-                {[...row, ...row].map((n, i) => (
-                  <span key={`${n.id}-${i}`} className="bento__chip" data-status={n.status}>
-                    <n.Icon size={15} weight="duotone" />
-                    {n.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+        <CardHead Icon={Robot} title="AI Builds" desc="Apps I vibe code with Claude Code, like my RGB Library." />
+        <div className="bento__media bento__video" aria-hidden="true">
+          <video src="/videos/vibe-code.mp4" autoPlay muted loop playsInline preload="metadata" />
         </div>
       </Link>
 
-      {/* Credentials: the badge that matters, on its plate. */}
+      {/* Focus: where you are headed, on the badge plate. */}
       <Link to="/about" className="bento__card bento__card--creds">
-        <CardHead Icon={Medal} title="Credentials" desc="PLACEHOLDER - your main certification." />
+        <CardHead Icon={RocketLaunch} title="Focus" desc="Aspiring AI Engineer. AI Native Builder." />
         <div className="bento__media bento__badge" aria-hidden="true">
           <span className="bento__badge-ring">
-            <img src="/placeholders/badge.svg" alt="" width={72} height={72} />
+            <span className="bento__fw-icon">
+              <RocketLaunch size={44} weight="regular" />
+            </span>
+            {Array.from({ length: 20 }, (_, i) => (
+              <span
+                key={`r${i}`}
+                className="bento__fw-ray"
+                style={{ '--a': `${-5 + Math.floor((i + 1) / 2) * 36 - (i % 2 ? 8 : 0)}deg`, '--k': i % 3 ? 0.92 : 1.15 } as CSSProperties}
+              />
+            ))}
+            {Array.from({ length: 14 }, (_, i) => (
+              <span
+                key={`s${i}`}
+                className="bento__fw-spark"
+                style={{ '--a': `${(i * 137.5) % 360}deg`, '--k': 1.35 + ((i * 2) % 5) * 0.12 } as CSSProperties}
+              />
+            ))}
+            {FOCUS_TOOLS.map((t, i) => (
+              <span
+                key={t.name}
+                className="bento__fw-tile"
+                style={{ '--a': `${22.5 + i * 45}deg`, '--k': i % 2 ? 0.9 : 1, '--i': i } as CSSProperties}
+              >
+                <img src={t.src} alt="" decoding="async" />
+              </span>
+            ))}
           </span>
-          <span className="bento__badge-tag">
-            <SealCheck size={14} weight="fill" />
-            Your Credential
-          </span>
+          <span className="bento__badge-tag">AI Native Builder</span>
         </div>
+        <span className="sr-only">Built with {FOCUS_TOOLS.map((t) => t.name).join(', ')}.</span>
       </Link>
 
       {/* Services: the five offers as a compact index. */}
       <Link to="/services" className="bento__card bento__card--services">
-        <CardHead Icon={Stack} title="Services" desc="PLACEHOLDER - what you offer, and to whom." />
+        <CardHead Icon={Stack} title="Services" desc="What I build for businesses that run on GHL." />
         <ul className="bento__media bento__offers" role="list">
           {OFFERS.map(({ Icon, title, note }, i) => (
             <li key={title} className="bento__offer" style={{ '--i': i } as React.CSSProperties}>
