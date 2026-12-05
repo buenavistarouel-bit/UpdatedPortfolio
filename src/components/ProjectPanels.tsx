@@ -5,7 +5,7 @@ import WorkflowSamples from './WorkflowSamples'
 import AIStackGrid from './AIStackGrid'
 import { AppsSection } from './Projects'
 import { useFunnelModal } from './FunnelModal'
-import { websiteFunnel } from '@/data/funnels'
+import { mySites } from '@/data/funnels'
 
 const FunnelBarrel = lazy(() => import('./FunnelBarrel'))
 
@@ -51,7 +51,7 @@ export function BarrelPanel() {
   return (
     <div className="ppanel ppanel--barrel">
       <Suspense fallback={<div className="funnels__barrel-skeleton" aria-hidden="true" />}>
-        <FunnelBarrel funnels={websiteFunnel} onOpen={openFull} />
+        <FunnelBarrel funnels={mySites} onOpen={openFull} />
       </Suspense>
       {modal}
     </div>

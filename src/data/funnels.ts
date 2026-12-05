@@ -1,3 +1,5 @@
+import { MY_BUILDS } from '@/data/my-builds'
+
 export type FunnelTag = 'Lead Capture' | 'Booking' | 'Checkout' | 'Website'
 
 export type Funnel = {
@@ -57,3 +59,21 @@ export const tagColors: Record<FunnelTag, string> = {
   Checkout: '#f59e0b',
   Website: '#FF7A1A',
 }
+
+/** Main-page screenshots of the projects Rouel built, shown in Pages and sites. */
+const mySite = (slug: string, title: string): Funnel => ({
+  file: `${slug}.html`,
+  label: title,
+  tag: 'Website',
+  desc: MY_BUILDS.find((b) => b.title === title)?.desc ?? '',
+  dir: 'samples',
+})
+
+export const mySites: Funnel[] = [
+  mySite('rgb-digitals-office', 'RGB DIGITALS Office'),
+  mySite('ai-office-3d', 'AI Agent Office 3D'),
+  mySite('rgblibrary', 'RGBLibrary'),
+  mySite('team-kpi-dashboard', 'Team KPI Dashboard'),
+  mySite('northline-motors', 'Northline Motors'),
+  mySite('lupa-property-desk', 'Lupa Property Desk'),
+]
