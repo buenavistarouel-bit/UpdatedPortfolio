@@ -494,3 +494,8 @@ html[data-perf] .bento__fw-ray, html[data-perf] .bento__fw-spark { display: none
 .mybuilds__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
 .mybuilds__tag { padding: 3px 9px; border-radius: var(--radius-pill); background: var(--tint-strong); font-size: 11px; font-weight: 600; }
 .mybuilds__grid--modal { width: min(1100px, 100%); margin: auto; align-content: start; }
+/* My Projects keeps scrolling without a hover, so phones see it move too. */
+.mybuilds__reel .bento__reel-track { animation-play-state: running; }
+@media (max-width: 1099px) {
+  .mybuilds__mini { width: 220px; }
+}

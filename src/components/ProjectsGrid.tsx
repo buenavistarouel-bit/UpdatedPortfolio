@@ -81,7 +81,7 @@ const AI_LEAVES = leaves(aiStack)
 /** The project snippets drifting up the card, like the screenshot reel. */
 function MyBuildsPreview() {
   return (
-    <div className="bento__media bento__reel" aria-hidden="true">
+    <div className="bento__media bento__reel mybuilds__reel" aria-hidden="true">
       <div className="bento__reel-track">
         {[...MY_BUILDS, ...MY_BUILDS].map((b, i) => (
           <span key={i} className="mybuilds__mini">
