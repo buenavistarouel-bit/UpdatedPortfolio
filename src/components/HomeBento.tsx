@@ -115,11 +115,17 @@ export default function HomeBento() {
         </div>
       </Link>
 
-      {/* AI builds: a screen recording of a vibe-coded app, looping muted. */}
+      {/* AI builds: the same project screenshots, drifting on a looped track. */}
       <Link to="/projects" className="bento__card bento__card--ai">
         <CardHead Icon={Robot} title="AI Builds" desc="Apps I vibe code with Claude Code, like my RGB Library." />
-        <div className="bento__media bento__video" aria-hidden="true">
-          <video src="/videos/vibe-code.mp4" autoPlay muted loop playsInline preload="metadata" />
+        <div className="bento__media bento__reel" aria-hidden="true">
+          <div className="bento__reel-track">
+            {[...PROJECT_SHOTS, ...PROJECT_SHOTS].map((f, i) => (
+              <span key={i} className="bento__shot">
+                <img src={thumbSrc(f)} alt="" loading="lazy" decoding="async" />
+              </span>
+            ))}
+          </div>
         </div>
       </Link>
 
