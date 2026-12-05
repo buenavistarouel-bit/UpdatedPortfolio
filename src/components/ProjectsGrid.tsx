@@ -7,6 +7,7 @@ import { gymFunnel, bookingFunnel, websiteFunnel, type Funnel } from '@/data/fun
 import { mobileApps } from '@/data/projects'
 import { aiStack, type StackNode } from '@/data/ai-stack'
 import { useIsPhone } from '@/hooks/useMediaQuery'
+import { MY_BUILDS } from '@/data/my-builds'
 
 /**
  * Projects, as one viewport in Home's bento language: a glass panel of six
@@ -296,7 +297,7 @@ export default function ProjectsGrid() {
   ) : null
 
   return (
-    <section className="pgrid" aria-labelledby="projects-title">
+    <section className="pgrid pgrid--projects" aria-labelledby="projects-title">
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">Projects</span>
         <h1 className="pgrid__title" id="projects-title">
@@ -352,6 +353,23 @@ export default function ProjectsGrid() {
           {!projects.some((p) => p.id === 'plan') && stack}
         </div>
       </div>
+
+      <section className="mybuilds" aria-labelledby="mybuilds-title">
+        <h2 className="mybuilds__title" id="mybuilds-title">More things I've built</h2>
+        <ul className="mybuilds__grid" role="list">
+          {MY_BUILDS.map((b) => (
+            <li key={b.title} className="bento__card mybuilds__card">
+              <span className="bento__title">{b.title}</span>
+              <span className="bento__desc">{b.desc}</span>
+              <span className="mybuilds__tags">
+                {b.tags.map((t) => (
+                  <span key={t} className="mybuilds__tag">{t}</span>
+                ))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {open && (
         <ProjectModal project={open} onClose={close}>
