@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useRef, useState, type ComponentType,
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, X, Ticket, Robot, FlowArrow, CursorClick } from '@/components/slab'
 import { FlowIcon, PlanIcon, GlobeIcon, SparkIcon, DeviceIcon } from './ProjectIcons'
-import { AutomationsPanel, PlanPanel, TicketingPanel, FrameworkPanel, WorkflowPanel, BarrelPanel, AIWindow, AppsWindow } from './ProjectPanels'
+import { PlanPanel, TicketingPanel, FrameworkPanel, WorkflowPanel, BarrelPanel, AIWindow, AppsWindow } from './ProjectPanels'
 import { gymFunnel, bookingFunnel, websiteFunnel, type Funnel } from '@/data/funnels'
 import { mobileApps } from '@/data/projects'
 import { aiStack, type StackNode } from '@/data/ai-stack'
@@ -54,10 +54,6 @@ const PLAY = '/icons/ai/googleplay.svg'
 const CHROME = '/icons/ai/googlechrome.svg'
 const EXPO = '/icons/ai/expo.svg'
 
-const WF_SHOTS = ['project-1.jpg', 'project-2.jpg', 'project-3.jpg', 'project-4.jpg'].map(
-  (f) => `/placeholders/${f}`,
-)
-
 const FUNNEL_SHOTS = [gymFunnel[0], bookingFunnel[0], websiteFunnel[0]].filter(Boolean)
 const thumbSrc = (f: Funnel) => `/${f.dir ?? 'funnels'}/thumbs/${f.file.replace('.html', '.jpeg')}`
 
@@ -82,16 +78,39 @@ const AI_LEAVES = leaves(aiStack)
 
 /* ---------- Previews ---------- */
 
-function WorkflowsPreview() {
+/** The project snippets drifting up the card, like the screenshot reel. */
+function MyBuildsPreview() {
   return (
     <div className="bento__media bento__reel" aria-hidden="true">
       <div className="bento__reel-track">
-        {[...WF_SHOTS, ...WF_SHOTS].map((src, i) => (
-          <span key={i} className="bento__shot">
-            <img src={src} alt="" loading="lazy" decoding="async" />
+        {[...MY_BUILDS, ...MY_BUILDS].map((b, i) => (
+          <span key={i} className="mybuilds__mini">
+            <b>{b.title}</b>
+            <span>{b.desc}</span>
           </span>
         ))}
       </div>
+    </div>
+  )
+}
+
+/** Opened from the My Projects card: every snippet in full. */
+function MyBuildsPanel() {
+  return (
+    <div className="ppanel">
+    <ul className="mybuilds__grid mybuilds__grid--modal" role="list">
+      {MY_BUILDS.map((b) => (
+        <li key={b.title} className="bento__card mybuilds__card">
+          <span className="bento__title">{b.title}</span>
+          <span className="bento__desc">{b.desc}</span>
+          <span className="mybuilds__tags">
+            {b.tags.map((t) => (
+              <span key={t} className="mybuilds__tag">{t}</span>
+            ))}
+          </span>
+        </li>
+      ))}
+    </ul>
     </div>
   )
 }
@@ -163,7 +182,7 @@ function AppsPreview() {
 }
 
 const PROJECTS: Project[] = [
-  { id: 'workflows', cat: 'work', index: '01', title: 'Project Title', desc: 'PLACEHOLDER - tell me what to put here: what these screens show.', Icon: FlowIcon, logos: [GHL], eyebrow: 'Screenshots', Section: AutomationsPanel, span: 2, Preview: WorkflowsPreview },
+  { id: 'workflows', cat: 'work', index: '01', title: 'My Projects', desc: 'Things I have built with Claude Code, from AI agents to websites and tools.', Icon: FlowIcon, logos: [CLAUDE_CODE], eyebrow: 'My projects', Section: MyBuildsPanel, span: 2, Preview: MyBuildsPreview },
   { id: 'plan', cat: 'work', index: '02', title: 'Sample Document', desc: 'PLACEHOLDER - tell me what to put here: the document this opens.', Icon: PlanIcon, logos: [GHL], eyebrow: 'Sample document', Section: PlanPanel, Preview: PlanPreview },
   { id: 'funnels', cat: 'sites', index: '06', title: 'Pages and sites', desc: 'PLACEHOLDER - the pages in this reel. Spin the reel.', Icon: GlobeIcon, logos: [GHL], eyebrow: 'Pages and sites', Section: BarrelPanel, Preview: FunnelsPreview },
   { id: 'ai', cat: 'ai', index: '07', title: 'Your systems title here', desc: 'PLACEHOLDER - tell me what to put here: the systems you run.', Icon: SparkIcon, logos: [CLAUDE_CODE, CODEX, HERMES], eyebrow: 'Your systems', Section: AIWindow, Preview: AIPreview },
@@ -297,7 +316,7 @@ export default function ProjectsGrid() {
   ) : null
 
   return (
-    <section className="pgrid pgrid--projects" aria-labelledby="projects-title">
+    <section className="pgrid" aria-labelledby="projects-title">
       <header className="pgrid__head">
         <span className="pgrid__eyebrow">Projects</span>
         <h1 className="pgrid__title" id="projects-title">
@@ -354,22 +373,6 @@ export default function ProjectsGrid() {
         </div>
       </div>
 
-      <section className="mybuilds" aria-labelledby="mybuilds-title">
-        <h2 className="mybuilds__title" id="mybuilds-title">More things I've built</h2>
-        <ul className="mybuilds__grid" role="list">
-          {MY_BUILDS.map((b) => (
-            <li key={b.title} className="bento__card mybuilds__card">
-              <span className="bento__title">{b.title}</span>
-              <span className="bento__desc">{b.desc}</span>
-              <span className="mybuilds__tags">
-                {b.tags.map((t) => (
-                  <span key={t} className="mybuilds__tag">{t}</span>
-                ))}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       {open && (
         <ProjectModal project={open} onClose={close}>
