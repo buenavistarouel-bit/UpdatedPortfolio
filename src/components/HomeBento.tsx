@@ -15,7 +15,7 @@ import {
   Globe,
   AppWindow,
 } from '@/components/slab'
-import { gymFunnel, bookingFunnel, websiteFunnel, type Funnel } from '@/data/funnels'
+import { mySites, type Funnel } from '@/data/funnels'
 import { profile } from '@/data/profile'
 
 /**
@@ -31,7 +31,7 @@ import { profile } from '@/data/profile'
 const thumbSrc = (f: Funnel) =>
   `/home/${f.dir ?? 'funnels'}-${f.file.replace('.html', '.jpeg')}`
 
-const PROJECT_SHOTS = [gymFunnel[0], bookingFunnel[0], websiteFunnel[0], gymFunnel[1]].filter(Boolean)
+const PROJECT_SHOTS = mySites
 
 const OFFERS = [
   { Icon: FunnelSimple, title: 'AI-assisted Funnels', note: 'Landing pages built to turn clicks into booked leads.' },
