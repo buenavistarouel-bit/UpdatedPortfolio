@@ -22,26 +22,24 @@ const T = {
   telegram: { name: 'Telegram', src: '/icons/ai/telegram.svg' },
   slack: { name: 'Slack', src: '/icons/slack.svg' },
   postgres: { name: 'Postgres + pgvector', src: '/icons/ai/postgresql.svg' },
-  sqlite: { name: 'SQLite FTS5', src: '/icons/ai/sqlite.svg' },
+  sqlite: { name: 'SQLite', src: '/icons/ai/sqlite.svg' },
   nous: { name: 'Nous Hermes', src: '/icons/ai/hermes.svg' },
   docker: { name: 'Docker', src: '/icons/ai/docker.svg' },
   ghl: { name: 'GoHighLevel', src: '/icons/gohighlevel.png' },
+  python: { name: 'Python', src: '/icons/ai/python.svg' },
 } satisfies Record<string, Tool>
 
 /** What each system runs on. Keyed by the node id in ai-stack.ts. These are
  *  example marks - swap them for what each of your systems is built on. */
 const TOOLS: Record<string, Tool[]> = {
-  'project-a': [T.claude],
-  'project-b': [T.claude, T.claudeCode],
-  'project-c': [T.node, T.elevenlabs, T.openai, T.telegram],
-  'project-d': [T.claude, T.claudeCode],
-  'project-e': [T.claude, T.postgres, T.slack],
-  'project-f': [T.claude, T.sqlite],
-  'project-g': [T.claude, T.ghl],
-  'project-h': [T.claude, T.elevenlabs],
-  'project-i': [T.claude],
-  'project-j': [T.nous, T.telegram, T.docker],
-  'project-k': [T.nous, T.telegram],
+  'rgb-digitals-office': [T.claude, T.claudeCode, T.node],
+  'ai-office-3d': [T.claudeCode],
+  'rgblibrary': [T.claudeCode],
+  'team-kpi-dashboard': [T.claudeCode, T.node, T.sqlite],
+  'northline-motors': [T.claudeCode],
+  'lupa-property-desk': [T.claudeCode],
+  'kids-coloring-books': [T.claudeCode, T.python],
+  'talking-explainers': [T.claudeCode],
 }
 
 /** The harnesses everything above is built with. */
@@ -102,7 +100,7 @@ export default function AIStackGrid() {
     <div className="aig">
       <header className="aig__head">
         <div className="aig__head-text">
-          <span className="aig__eyebrow">Placeholder category</span>
+          <span className="aig__eyebrow">My projects</span>
           <h3 className="aig__title">{aiStack.what}</h3>
         </div>
         <div className="aig__harness" aria-label="Built with">
