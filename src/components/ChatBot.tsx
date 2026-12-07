@@ -9,7 +9,7 @@ import { profile } from '@/data/profile'
  * Swap AVATAR for the cartoon image once it is in public/.
  */
 
-const AVATAR = profile.avatarSrc
+const AVATAR = '/chat-avatar.webp'
 
 type Reply = { text: string; link?: { to: string; label: string }; mail?: boolean }
 type Topic = { id: string; label: string; reply: Reply }
