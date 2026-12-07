@@ -75,7 +75,7 @@ export function HomeExplore() {
                 <span className="htile__media htile__glyph"><t.Icon size={52} weight="duotone" aria-hidden="true" /></span>
               )}
               <span className="htile__body">
-                <span className="htile__n">{t.n} {t.label}</span>
+                <span className="htile__n">{t.label}</span>
                 <span className="htile__title">{t.title}</span>
                 <span className="htile__desc">{t.desc}</span>
               </span>

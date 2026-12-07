@@ -8,6 +8,7 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 12px;
+  max-width: calc(100% - 28px);
   font-family: var(--font-display);
 }
 @media (max-width: 1099px) {
@@ -41,7 +42,8 @@
 }
 
 .chatbot__panel {
-  width: min(340px, calc(100vw - 28px));
+  width: 340px;
+  max-width: 100%;
   max-height: min(520px, calc(100dvh - 200px));
   display: flex;
   flex-direction: column;

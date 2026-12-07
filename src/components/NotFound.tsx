@@ -21,7 +21,7 @@ export default function NotFound() {
 
         <div className="legal-page__body">
           <p>
-            That URL doesn't exist. If you followed a link that should work,
+            That URL doesn’t exist. If you followed a link that should work,
             let me know and I will look into it.
           </p>
         </div>

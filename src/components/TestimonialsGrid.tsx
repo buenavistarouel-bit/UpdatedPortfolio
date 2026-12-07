@@ -118,7 +118,6 @@ export default function TestimonialsGrid() {
   return (
     <section className="pgrid tgrid" aria-labelledby="testimonials-title">
       <header className="pgrid__head">
-        <span className="pgrid__eyebrow">Testimonials</span>
         <h1 className="pgrid__title" id="testimonials-title">
           Your testimonials headline.
         </h1>
@@ -223,7 +222,6 @@ export default function TestimonialsGrid() {
               const FallbackIcon = c.Icon
               return (
                 <li key={c.index} className="tgrid__client">
-                  <span className="tgrid__client-ghost" aria-hidden="true">{c.index}</span>
                   <span className="tgrid__client-mark" aria-hidden="true">
                     {c.logoSrc ? (
                       <img src={c.logoSrc} alt="" loading="lazy" decoding="async" />

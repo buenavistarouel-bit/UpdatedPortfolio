@@ -318,7 +318,6 @@ export default function ProjectsGrid() {
   return (
     <section className="pgrid" aria-labelledby="projects-title">
       <header className="pgrid__head">
-        <span className="pgrid__eyebrow">Projects</span>
         <h1 className="pgrid__title" id="projects-title">
           Your projects headline goes right here.
         </h1>

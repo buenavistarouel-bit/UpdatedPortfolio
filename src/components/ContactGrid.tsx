@@ -58,7 +58,6 @@ export default function ContactGrid() {
   return (
     <section className="pgrid cgrid" aria-labelledby="contact-title">
       <header className="pgrid__head">
-        <span className="pgrid__eyebrow">FAQs / Contact</span>
         <h1 className="pgrid__title" id="contact-title">
           Work worth doing. Tools worth building.
         </h1>
@@ -71,7 +70,6 @@ export default function ContactGrid() {
         {/* Left: the dark plate. What happens after you press send. */}
         <aside className="cgrid__aside" aria-labelledby="contact-faq">
           <div className="cgrid__aside-head">
-            <span className="cgrid__eyebrow">FAQs</span>
             <h2 className="cgrid__aside-title" id="contact-faq">
               Quick answers.
               <br />
@@ -91,7 +89,6 @@ export default function ContactGrid() {
                     aria-expanded={isOpen}
                     aria-controls={`cfaq-${i}`}
                   >
-                    <span className="cgrid__step-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                     <span className="cgrid__faq-text">{f.q}</span>
                     <CaretDown size={14} weight="bold" className="cgrid__faq-caret" aria-hidden="true" />
                   </button>

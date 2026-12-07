@@ -13,7 +13,6 @@ export default function ShowcaseGrid() {
     <section className="pgrid ktools" aria-labelledby="showcase-title">
       <header className="pgrid__head ktools__head">
         <div className="ktools__head-copy">
-          <span className="pgrid__eyebrow">Showcase</span>
           <h1 className="pgrid__title" id="showcase-title">
             An office where every employee is an AI agent.
           </h1>

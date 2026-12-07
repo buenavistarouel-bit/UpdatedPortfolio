@@ -43,7 +43,6 @@ export default function RgbOfficeShowcase() {
   return (
     <aside className="flagship" aria-labelledby="flagship-heading">
       <header className="flagship__header">
-        <span className="flagship__eyebrow">Flagship build</span>
         <h3 className="flagship__title" id="flagship-heading">
           RGB DIGITALS Office
         </h3>
@@ -60,15 +59,6 @@ export default function RgbOfficeShowcase() {
 
       <div className="flagship__showcase">
         <div className="flagship__device">
-          <div className="flagship__device-bar" aria-hidden="true">
-            <span className="flagship__dot flagship__dot--red" />
-            <span className="flagship__dot flagship__dot--amber" />
-            <span className="flagship__dot flagship__dot--green" />
-            <span className="flagship__device-url">
-              <span className="flagship__device-url-host">rgb-digitals</span>
-              <span className="flagship__device-url-path">/office</span>
-            </span>
-          </div>
           <div className="flagship__device-screen">
             <iframe
               className="flagship__frame"

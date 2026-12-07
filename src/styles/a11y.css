@@ -203,7 +203,7 @@
   cursor: pointer;
 }
 .a11y__reset:hover { background: color-mix(in srgb, var(--cream) 14%, transparent); }
-.a11y__reset:disabled { opacity: 0.4; cursor: default; }
+.a11y__reset:disabled { opacity: 0.4; color: var(--muted); cursor: not-allowed; }
 
 /* ============================================
    EFFECTS

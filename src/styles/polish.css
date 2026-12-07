@@ -1,0 +1,33 @@
+/* Hallmark · redesign: polish · built: the project · the audit's polish items, the template's system kept
+   Hallmark · dismissed 11 · the Pages and sites fan and the Home photo fan move on hover by the owner's request
+   Hallmark · dismissed 28a · the testimonial video starts on a click, with controls and sound meant
+   Hallmark · dismissed 15 · the firework tiles are not focus rings; the card's own ring is instant
+   Hallmark · dismissed 33 · ProjectIcons spread aria-hidden on every svg through `base`
+   Hallmark · dismissed 7a · the cursor ring label's #000 is a difference-blend operand */
+
+/* 67: labels in the body voice, sentence case, untracked. */
+.pgrid__hint,
+.sgrid__chip,
+.agrid__cell-meta,
+.cgrid__label,
+.a11y__label,
+.tgrid__pick-meta,
+.htile__n {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* 38iii: each head is one colour; the second line keeps its own weight. */
+.sgrid__method-title span,
+.cgrid__aside-title span,
+.agrid__lead span {
+  color: inherit;
+}
+
+/* 47a: no drawn browser chrome on the screenshot cards. */
+.bento__shot { padding-top: 4px; }
+.bento__shot::before { content: none; }
+
+/* The FAQ lost its row numbers: two columns, answers flush with their questions. */
+.cgrid__faq-q { grid-template-columns: minmax(0, 1fr) auto; }
+.cgrid__faq-a { padding-left: 0; }

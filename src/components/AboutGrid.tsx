@@ -57,7 +57,6 @@ export default function AboutGrid() {
   return (
     <section className="pgrid agrid" aria-labelledby="about-title">
       <header className="pgrid__head">
-        <span className="pgrid__eyebrow">About</span>
         <h1 className="pgrid__title" id="about-title">
           {`Hi, I’m ${profile.firstName}.`}
         </h1>
@@ -96,9 +95,6 @@ export default function AboutGrid() {
                   ))}
                 </span>
                 <span className="agrid__cap-title">{c.title}</span>
-                <span className="agrid__cap-index" aria-hidden="true">
-                  {c.index}
-                </span>
               </li>
             ))}
           </ul>
@@ -131,7 +127,7 @@ export default function AboutGrid() {
               </span>
               <span className="agrid__cell-copy">
                 <span className="agrid__cell-title">{profile.location}</span>
-                <span className="agrid__cell-meta">GMT+8 · Asia/Manila</span>
+                <span className="agrid__cell-meta">GMT+8, Asia/Manila</span>
               </span>
             </span>
 

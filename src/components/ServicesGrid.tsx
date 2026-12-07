@@ -138,7 +138,6 @@ export default function ServicesGrid() {
   return (
     <section className="pgrid sgrid" aria-labelledby="services-title">
       <header className="pgrid__head">
-        <span className="pgrid__eyebrow">Services</span>
         <h1 className="pgrid__title" id="services-title">
           Automations, CRMs and pages that keep leads moving.
         </h1>
@@ -152,7 +151,6 @@ export default function ServicesGrid() {
             in order on the right with a signal running them. */}
         <div className="sgrid__method" aria-labelledby="method-title">
           <div className="sgrid__method-copy">
-            <span className="sgrid__method-eyebrow">My method</span>
             <h2 className="sgrid__method-title" id="method-title">
               Map. Build. Run.
               <br />
@@ -168,7 +166,6 @@ export default function ServicesGrid() {
               const StageIcon = s.Icon
               return (
                 <li key={s.index} className="sgrid__stage" style={{ '--i': i } as CSSProperties}>
-                  <span className="sgrid__stage-ghost" aria-hidden="true">{s.index}</span>
                   <span className="sgrid__stage-icon" aria-hidden="true">
                     <StageIcon size={22} weight="duotone" />
                   </span>
@@ -197,7 +194,6 @@ export default function ServicesGrid() {
                 <span className="bento__head">
                   <span className="sgrid__service-top">
                     <Marks logos={s.logos} />
-                    <span className="sgrid__service-index" aria-hidden="true">{s.index} / 05</span>
                   </span>
                   <span className="bento__title">{s.title}</span>
                   <span className="bento__desc">{s.description}</span>
@@ -221,7 +217,6 @@ export default function ServicesGrid() {
         <div className="sgrid__flow">
           <header className="sgrid__flow-head">
             <div className="sgrid__flow-copy">
-              <span className="sgrid__flow-eyebrow">Live automation</span>
               <h2 className="sgrid__flow-title">No lead waits on a person.</h2>
               <p className="sgrid__flow-sub">
                 A form comes in, the CRM updates, reminders go out and AI follows up with anyone not ready yet. The follow-up discipline I ran with BPO teams, now on autopilot.
