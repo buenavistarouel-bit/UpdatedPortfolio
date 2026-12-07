@@ -264,3 +264,16 @@
      the page keeps exactly one navigation surface. */
   .nav { display: none; }
 }
+
+/* Background music credit (CC BY 4.0 asks for it), under the copyright line. */
+.rail__credit,
+.qmenu__credit {
+  display: block;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-decoration: none;
+}
+.rail__credit { padding-left: 52px; margin-top: 4px; }
+.qmenu__credit { padding: 0 12px 8px; }
+.rail__credit:hover, .qmenu__credit:hover { text-decoration: underline; }

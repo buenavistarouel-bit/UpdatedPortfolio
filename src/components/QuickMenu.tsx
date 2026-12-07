@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useId, useRef, useState, type FocusEvent } from 'react'
 import { PersonArmsSpread, CaretRight, DotsThree } from '@/components/slab'
 import ThemeGlyph from './ThemeGlyph'
+import MusicToggle from './MusicToggle'
+import { MUSIC_CREDIT } from '@/lib/music'
 import { A11Y_OPEN_EVENT } from './AccessMenu'
 import { getTheme, toggleTheme, type Theme } from '@/lib/theme'
 import { useDismiss, type DismissReason } from '@/hooks/useDismiss'
@@ -73,6 +75,10 @@ export default function QuickMenu({ className = '' }: { className?: string }) {
           <span className="qmenu__label">Dark theme</span>
           <span className="qmenu__switch" aria-hidden="true" />
         </button>
+        <MusicToggle className="qmenu__row" row />
+        <a className="qmenu__credit" href={MUSIC_CREDIT.href} target="_blank" rel="noopener noreferrer">
+          {MUSIC_CREDIT.text}
+        </a>
         <span className="qmenu__sep" aria-hidden="true" />
         <button type="button" className="qmenu__row" aria-haspopup="dialog" onClick={openAccessibility}>
           <PersonArmsSpread size={19} weight="fill" aria-hidden="true" />

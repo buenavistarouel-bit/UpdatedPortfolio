@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { SealCheck } from '@/components/slab'
 import ThemeGlyph from './ThemeGlyph'
+import MusicToggle from './MusicToggle'
+import { MUSIC_CREDIT } from '@/lib/music'
 import {
   HomeIcon,
   FolderIcon,
@@ -93,6 +95,7 @@ export default function Rail() {
           >
             <ThemeGlyph theme={theme} size={21} />
           </button>
+          <MusicToggle className="rail__theme rail__music" />
         </div>
 
         <nav className="rail__nav" aria-label="Sections">
@@ -113,6 +116,9 @@ export default function Rail() {
           <br />
           {profile.name}. All rights reserved.
         </p>
+        <a className="rail__credit" href={MUSIC_CREDIT.href} target="_blank" rel="noopener noreferrer">
+          {MUSIC_CREDIT.text}
+        </a>
       </div>
     </aside>
   )
