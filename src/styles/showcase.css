@@ -218,3 +218,11 @@
   background: rgba(255, 255, 255, 0.09);
   border-color: rgba(255, 122, 26, 0.45);
 }
+
+/* RGB DIGITALS Office: the real app fills the device screen. */
+.flagship__frame { display: block; width: 100%; height: 100%; border: 0; background: #0E1628; }
+.flagship__shot { display: none; }
+@media (max-width: 1099px) {
+  .flagship__frame { display: none; }
+  .flagship__shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+}

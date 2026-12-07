@@ -1,0 +1,9 @@
+[
+  { "id": "jessica", "name": "Jessica", "role": "Strategist", "color": "#e6394a", "look": "girl" },
+  { "id": "rouel",   "name": "Rouel",   "role": "Builder",    "color": "#2a9d4b", "look": "boy" },
+  { "id": "jaxon",   "name": "Jaxon",   "role": "Designer",   "color": "#2f6fe0", "look": "boy" },
+  { "id": "somi",    "name": "Somi",    "role": "Researcher", "color": "#f2a33a", "look": "girl" },
+  { "id": "yayish",  "name": "Yayish",  "role": "Marketer",   "color": "#c247c9", "look": "girl" },
+  { "id": "yujin",   "name": "Yujin",   "role": "Designer",   "color": "#1fb5b5", "look": "boy" },
+  { "id": "arbi",    "name": "Arbi",    "role": "Coder",      "color": "#7a52e0", "look": "boy" }
+]

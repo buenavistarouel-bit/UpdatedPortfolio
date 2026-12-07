@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RGB DIGITALS Office</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #14161c; color: #e8e8ee; font: 14px/1.4 system-ui, sans-serif; display: flex; gap: 16px; padding: 16px; height: 100vh; }
+  /* office scales to the window height (keeping 960x600 shape) but always leaves 340px for the panel */
+  #office { flex: none; align-self: flex-start; width: min(calc(100vw - 388px), calc((100vh - 32px) * 1.6)); height: auto;
+    background: #222; border-radius: 10px; image-rendering: pixelated; cursor: pointer; }
+  /* panel takes all remaining width and height */
+  aside { flex: 1; min-width: 340px; display: flex; flex-direction: column; min-height: 0; }
+  #summary { background: #1d2028; border-radius: 8px; padding: 6px 10px; margin-bottom: 6px; font-size: 13px; color: #c8c8d4; }
+  #task-panel { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 8px; border-top: 1px solid #2c303b; padding-top: 10px; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  textarea { width: 100%; background: #1d2028; color: inherit; border: 1px solid #343a48; border-radius: 8px; padding: 8px; font: inherit; resize: vertical; }
+  .row { display: flex; gap: 8px; margin: 8px 0; }
+  button { background: #2f6fe0; color: #fff; border: 0; border-radius: 8px; padding: 7px 16px; font: inherit; cursor: pointer; }
+  button.ghost { background: #333845; }
+  #task-log { background: #0e1015; border-radius: 8px; padding: 10px; flex: 1; min-height: 120px; overflow: auto; white-space: pre-wrap; font: 12px/1.5 ui-monospace, Consolas, monospace; margin: 0; }
+  h1 { font-size: 18px; margin: 0 0 8px; letter-spacing: 2px; }
+  h1 .r { color: #e6394a; } h1 .g { color: #2a9d4b; } h1 .b { color: #2f6fe0; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; align-items: center; gap: 10px; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
+  li:hover, li.selected { background: #262a34; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .who { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .who small { color: #9a9aa8; margin-left: 6px; }
+  .status { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #333845; }
+  .status.working { background: #2f6fe0; } .status.done { background: #2a9d4b; } .status.error { background: #e6394a; }
+</style>
+</head>
+<body>
+  <canvas id="office" width="960" height="600"></canvas>
+  <aside>
+    <h1><span class="r">R</span><span class="g">G</span><span class="b">B</span> DIGITALS</h1>
+    <div id="summary"></div>
+    <ul id="agent-list"></ul>
+    <section id="task-panel">
+      <h2 id="task-title">Click an agent to give them a task</h2>
+      <textarea id="task-input" rows="3" placeholder="Give this agent a task..."></textarea>
+      <div class="row">
+        <button id="send-btn">Send</button>
+        <button id="stop-btn" class="ghost">Stop</button>
+      </div>
+      <pre id="task-log"></pre>
+    </section>
+  </aside>
+  <script src="office.js"></script>
+  <script src="demo.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
