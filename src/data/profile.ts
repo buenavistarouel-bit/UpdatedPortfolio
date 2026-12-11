@@ -51,7 +51,7 @@ export const profile: Profile = {
   handle: '@rouel017',
   role: 'Senior Team Manager',
   avatarSrc: '/rouel-avatar.webp',
-  verifiedLabel: 'PLACEHOLDER - what the tick means (e.g. a certification)',
+  verifiedLabel: 'Senior Team Manager, 10+ years in BPO',
   email: 'buenavistarouel@gmail.com',
   location: 'Tarlac, Philippines',
   // Pick any icon from https://phosphoricons.com and import it above.

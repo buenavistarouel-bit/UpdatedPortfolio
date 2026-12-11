@@ -185,7 +185,7 @@ const PROJECTS: Project[] = [
   { id: 'workflows', cat: 'work', index: '01', title: 'My Projects', desc: 'Things I have built with Claude Code, from AI agents to websites and tools.', Icon: FlowIcon, logos: [CLAUDE_CODE], eyebrow: 'My projects', Section: MyBuildsPanel, span: 2, Preview: MyBuildsPreview },
   { id: 'plan', cat: 'work', index: '02', title: 'Sample Document', desc: 'PLACEHOLDER - tell me what to put here: the document this opens.', Icon: PlanIcon, logos: [GHL], eyebrow: 'Sample document', Section: PlanPanel, Preview: PlanPreview },
   { id: 'funnels', cat: 'sites', index: '06', title: 'Pages and sites', desc: 'Main pages of the sites and apps I built. Spin the reel.', Icon: GlobeIcon, logos: [GHL], eyebrow: 'Pages and sites', Section: BarrelPanel, Preview: FunnelsPreview },
-  { id: 'ai', cat: 'ai', index: '07', title: 'Systems Build', desc: 'PLACEHOLDER - tell me what to put here: the systems you run.', Icon: SparkIcon, logos: [CLAUDE_CODE, CODEX, HERMES], eyebrow: 'Your systems', Section: AIWindow, Preview: AIPreview },
+  { id: 'ai', cat: 'ai', index: '07', title: 'Systems Build', desc: 'AI agents, websites and tools, grouped by what they do.', Icon: SparkIcon, logos: [CLAUDE_CODE, CODEX, HERMES], eyebrow: 'Your systems', Section: AIWindow, Preview: AIPreview },
   { id: 'apps', cat: 'apps', index: '08', title: 'Apps and tools', desc: 'PLACEHOLDER - tell me what to put here: the apps and tools you ship.', Icon: DeviceIcon, logos: [PLAY, EXPO, CHROME], eyebrow: 'Your apps', Section: AppsWindow, span: 2, Preview: AppsPreview },
 ]
 
@@ -319,9 +319,9 @@ export default function ProjectsGrid() {
     <section className="pgrid" aria-labelledby="projects-title">
       <header className="pgrid__head">
         <h1 className="pgrid__title" id="projects-title">
-          Your projects headline goes right here.
+          Things I have built, from AI agents to websites.
         </h1>
-        <p className="pgrid__lede">PLACEHOLDER - tell me what to put here: one line on the work below. Open a card to see it full size.</p>
+        <p className="pgrid__lede">Open a card to see each build full size.</p>
       </header>
 
       {phone && (
