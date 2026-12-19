@@ -57,12 +57,12 @@ const CAPABILITIES: Capability[] = [
 const JAXON_POSES = ['wave', 'point', 'thumbs-up', 'celebrate', 'present', 'think', 'walk', 'sit', 'idle']
 const preloadPoses = () => JAXON_POSES.forEach((n) => { new Image().src = `/jaxon/${n}.webp` })
 
-function Jaxon() {
+function Jaxon({ className }: { className: string }) {
   const [pose, setPose] = useState(0)
   return (
     <button
       type="button"
-      className="agrid__jaxon"
+      className={`agrid__jaxon ${className}`}
       onPointerEnter={preloadPoses}
       onFocus={preloadPoses}
       onClick={() => setPose((i) => (i + 1) % JAXON_POSES.length)}
@@ -88,6 +88,7 @@ export default function AboutGrid() {
 
       <div className="home__glass agrid__glass">
         <div className="agrid__copy">
+          <Jaxon className="agrid__jaxon--desk" />
           <p className="agrid__lead">
             Ten years of running support teams taught me where operations break.
             <span> Now I build the automations that fix them.</span>
@@ -178,7 +179,7 @@ export default function AboutGrid() {
             width={400}
             height={400}
           />
-          <Jaxon />
+          <Jaxon className="agrid__jaxon--mob" />
         </div>
       </div>
     </section>

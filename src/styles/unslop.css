@@ -60,15 +60,10 @@
   .bento__reel { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
 }
 
-/* Jaxon on About: stands at the bottom-left of the portrait column, beside
-   the photo. A click swaps the pose; the press is the only motion. */
+/* Jaxon on About. Desktop: in the empty corner right of the headline, the
+   note narrowed so he never covers text. Phones: beside the photo. A click
+   swaps the pose; the press is the only motion. */
 .agrid__jaxon {
-  position: absolute;
-  left: 0;
-  bottom: clamp(14px, 2vh, 24px);
-  height: 42%;
-  max-height: 260px;
-  aspect-ratio: 2 / 3;
   padding: 0;
   border: 0;
   background: none;
@@ -78,6 +73,20 @@
 .agrid__jaxon:active { transform: scale(0.97); }
 .agrid__jaxon:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 12px; }
 .agrid__jaxon img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
+
+@media (min-width: 1100px) {
+  .agrid__copy { position: relative; --jaxon-w: clamp(110px, 9vw, 170px); }
+  .agrid__jaxon--desk {
+    position: absolute;
+    top: clamp(24px, 6vh, 64px);
+    right: 0;
+    width: var(--jaxon-w);
+    aspect-ratio: 2 / 3;
+  }
+  .agrid__note { max-width: min(58ch, calc(100% - var(--jaxon-w) - 24px)); }
+  .agrid__jaxon--mob { display: none; }
+}
 @media (max-width: 1099px) {
-  .agrid__jaxon { left: 8%; bottom: 0; height: 70%; }
+  .agrid__jaxon--desk { display: none; }
+  .agrid__jaxon--mob { position: absolute; left: 8%; bottom: 0; height: 70%; aspect-ratio: 2 / 3; }
 }
