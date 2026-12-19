@@ -18,12 +18,12 @@
   font-size: var(--fs-eyebrow);
   font-weight: 600;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange-ink);
 }
 .reviews__headline {
   font-size: var(--fs-h3);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--navy);
 }

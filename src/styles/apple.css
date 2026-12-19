@@ -61,10 +61,10 @@ body {
 .boot__title {
   letter-spacing: -0.032em;
   line-height: 1.04;
-  font-weight: 700;
+  font-weight: 600;
 }
 .view__title { letter-spacing: -0.025em; line-height: 1.1; }
-.rail__name { letter-spacing: -0.022em; font-weight: 700; }
+.rail__name { letter-spacing: -0.022em; font-weight: 600; }
 .home__tools-label { letter-spacing: -0.018em; }
 
 /* Vibrancy: type sitting directly on the animated contour ground is not flat
@@ -81,7 +81,7 @@ body {
    treatment was hierarchy by decoration; weight and size do it instead. */
 .view__eyebrow,
 .home__tools-eyebrow {
-  letter-spacing: 0.08em;
+  letter-spacing: normal;
   font-weight: 600;
 }
 .bento__title {
@@ -385,7 +385,7 @@ body {
   .home__lede,
   .pgrid__lede,
   .view__lede { font-weight: 500; line-height: 1.5; letter-spacing: 0.002em; }
-  .pgrid__eyebrow { letter-spacing: 0.08em; }
+  .pgrid__eyebrow { letter-spacing: normal; }
   .hprofile__name { letter-spacing: -0.018em; }
   .hprofile__handle { letter-spacing: 0.004em; }
 

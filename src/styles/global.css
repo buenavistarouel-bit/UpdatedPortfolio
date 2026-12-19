@@ -333,12 +333,12 @@ main > * {
   line-height: 1;
   color: var(--cream);
   opacity: 0;
-  letter-spacing: 0.12em;
+  letter-spacing: normal;
   animation: intro-word 430ms cubic-bezier(0.22, 1, 0.36, 1) 1420ms forwards;
 }
 @keyframes intro-word {
-  from { opacity: 0; transform: translateY(12px); letter-spacing: 0.12em; }
-  to   { opacity: 1; transform: translateY(0); letter-spacing: 0.04em; }
+  from { opacity: 0; transform: translateY(12px); letter-spacing: normal; }
+  to   { opacity: 1; transform: translateY(0); letter-spacing: normal; }
 }
 .intro__tag {
   font-family: var(--font-display);
@@ -409,7 +409,7 @@ main > * {
 .intro--reduced .intro__tag {
   animation: intro-fade-static 200ms var(--ease-out) forwards;
   transform: none;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
 }
 .intro--reduced .intro__mark { --ring-o: 1; }
 .intro--reduced .intro__word { --ring-o: 1; }
@@ -436,7 +436,7 @@ main > * {
   .intro__tag {
     animation: intro-fade-static 200ms var(--ease-out) forwards !important;
     transform: none;
-    letter-spacing: 0.04em;
+    letter-spacing: normal;
   }
   .intro__mark, .intro__word { --ring-o: 1; }
   .intro__tag { --ring-o: 0.6; }
@@ -470,8 +470,8 @@ main > * {
 .cursor-ring__label {
   font-size: 11px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  text-transform: none;
+  letter-spacing: normal;
   /* Raw #000 is correct here, not a palette violation: it is a blend-math
      operand. Under difference, black-on-white-disc inverts to light text
      on a dark disc over cream, dark text on a light disc over navy-ink. */

@@ -177,7 +177,7 @@
 
 .hero__display {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: var(--fs-display);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-display);
@@ -204,7 +204,7 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange-ink);
   margin-bottom: 16px;
 }
@@ -300,7 +300,7 @@
     drop-shadow(0 6px 14px rgba(11, 30, 63, 0.22))
     drop-shadow(0 0 28px rgba(88, 196, 255, 0.55))
     drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
-  animation: hero-badge-float 7s ease-in-out infinite;
+  animation: none;
   will-change: transform, filter;
 }
 
@@ -398,7 +398,7 @@
   width: max-content;
   padding: 28px 40px;
   /* Seamless loop: list is doubled in JSX, -50% lands on the seam. */
-  animation: marquee 80s linear infinite;
+  animation: none;
   will-change: transform;
 }
 .tools-marquee:hover .tools-marquee__track {
@@ -567,7 +567,7 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange);
   margin-bottom: 20px;
 }
@@ -578,7 +578,7 @@
      giant display word is gone so this needs to carry visual weight on its
      own. One clamp tier quieter than the hero display name. */
   font-size: clamp(48px, 6vw, 88px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.02;
   color: var(--white);
   margin: 0 0 32px;
@@ -697,7 +697,7 @@
 .about__pillar-num {
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: normal;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   transition: color var(--dur-med) var(--ease-out);
@@ -733,8 +733,8 @@
   padding: 6px 13px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   white-space: nowrap;
   color: color-mix(in srgb, var(--cream) 80%, transparent);
   background: color-mix(in srgb, var(--white) 7%, transparent);
@@ -792,14 +792,14 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange-ink);
 }
 
 .funnels__headline {
   font-family: var(--font-display);
   font-size: clamp(40px, 5vw, 72px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.04;
   color: var(--white);
   margin: 0;
@@ -1006,8 +1006,8 @@
   padding: 8px 16px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--tag-color, var(--orange));
   background: color-mix(in srgb, var(--tag-color, var(--orange)) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--tag-color, var(--orange)) 45%, transparent);
@@ -1017,7 +1017,7 @@
 .funnels__detail-title {
   font-family: var(--font-display);
   font-size: clamp(28px, 3vw, 40px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   color: var(--white);
   margin: 0;
@@ -1097,8 +1097,8 @@
 .funnels__flow-label {
   font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1128,9 +1128,9 @@
   border: 1px solid color-mix(in srgb, var(--tag-color, var(--orange)) 35%, transparent);
   color: color-mix(in srgb, var(--tag-color, var(--orange)) 90%, var(--white));
   font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
   line-height: 1;
   transition:
     background var(--dur-fast) var(--ease-out),
@@ -1173,8 +1173,8 @@
 .funnels__thumbs-label {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: rgba(255, 255, 255, 0.5);
 }
 
@@ -1446,7 +1446,7 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange);
   margin-bottom: 24px;
 }
@@ -1516,14 +1516,14 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange);
 }
 
 .pain__headline {
   font-family: var(--font-display);
   font-size: clamp(40px, 5vw, 72px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.04;
   color: var(--white);
   margin: 0;
@@ -1616,7 +1616,7 @@
 .pain__card-headline {
   font-family: var(--font-display);
   font-size: clamp(18px, 1.6vw, 22px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   color: var(--white);
   margin: 0;
@@ -1658,14 +1658,14 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange-ink);
 }
 
 .services__headline {
   font-family: var(--font-display);
   font-size: clamp(36px, 4.5vw, 64px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.06;
   color: var(--white);
   margin: 0;
@@ -1748,7 +1748,7 @@
 .service-card__title {
   font-family: var(--font-display);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--white);
   margin: 0;
   letter-spacing: -0.01em;
@@ -1820,14 +1820,14 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange-ink);
 }
 
 .projects__headline {
   font-family: var(--font-display);
   font-size: clamp(40px, 5vw, 72px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.04;
   color: var(--navy);
   margin: 0;
@@ -1995,8 +1995,8 @@
 .projects__empty-label {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: rgba(11, 30, 63, 0.3);
 }
 
@@ -2019,8 +2019,8 @@
   margin-bottom: 20px;
   font-size: var(--fs-eyebrow);
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--muted);
 }
 .ext-grid {
@@ -2146,13 +2146,13 @@
   color: var(--orange-ink);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: normal;
 }
 .ext-card__name {
   margin: 2px 0 0;
   font-family: var(--font-display);
   font-size: clamp(18px, 1.9vw, 22px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--navy);
@@ -2281,7 +2281,7 @@
 .app-card__img-initials {
   font-family: var(--font-display);
   font-size: clamp(48px, 5vw, 76px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.04em;
   color: color-mix(in srgb, var(--app-color) 90%, var(--navy));
   opacity: 0.45;
@@ -2296,9 +2296,9 @@
   padding: 4px 11px;
   border-radius: var(--radius-pill);
   font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--white);
   background: color-mix(in srgb, var(--app-color) 92%, var(--navy));
   box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--app-color) 70%, transparent);
@@ -2316,7 +2316,7 @@
 .app-card__name {
   font-family: var(--font-display);
   font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   color: var(--navy);
   margin: 0 0 6px;
@@ -2362,7 +2362,7 @@
 
 .app-card__stat-value {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   color: color-mix(in srgb, var(--app-color) 100%, var(--navy));
   line-height: 1;
 }
@@ -2371,8 +2371,8 @@
   font-size: 10px;
   font-weight: 500;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
+  text-transform: none;
+  letter-spacing: normal;
   line-height: 1;
 }
 
@@ -2430,14 +2430,14 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange-ink);
 }
 
 .ghlwf__headline {
   font-family: var(--font-display);
   font-size: clamp(40px, 5vw, 72px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.04;
   color: var(--navy);
   margin: 0;
@@ -2543,8 +2543,8 @@
 .ghlwf__code-lang {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: rgba(255, 255, 255, 0.45);
 }
 
@@ -2608,8 +2608,8 @@
 .ghlwf__empty-label {
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: rgba(11, 30, 63, 0.3);
 }
 
@@ -2691,7 +2691,7 @@
   z-index: 10;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: normal;
   color: rgba(11, 30, 63, 0.35);
   pointer-events: none;
   white-space: nowrap;
@@ -3192,7 +3192,7 @@
   font-size: var(--fs-eyebrow);
   font-weight: 500;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange);
 }
 
@@ -3200,7 +3200,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(36px, 4.5vw, 60px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.025em;
   color: var(--navy);
@@ -3356,7 +3356,7 @@ a.brands__card-body:focus-visible {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--navy);
@@ -3366,8 +3366,8 @@ a.brands__card-body:focus-visible {
   margin: 4px 0 0;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   line-height: 1.4;
   color: var(--muted);
 }
@@ -3399,11 +3399,11 @@ a.brands__card-body:focus-visible {
 .brands__work {
   font-size: var(--fs-eyebrow);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: normal;
   line-height: 1.5;
   /* reserve two lines so single- and double-line tags occupy equal height */
   min-height: calc(1.5em * 2);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--muted);
 }
 

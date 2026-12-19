@@ -8,7 +8,6 @@ import {
   Robot,
   RocketLaunch,
   Stack,
-  Quotes,
   FunnelSimple,
   Gear,
   AddressBook,
@@ -41,12 +40,6 @@ const OFFERS = [
   { Icon: AppWindow, title: 'Apps', note: 'Small tools that remove a daily headache.' },
 ] as const
 
-const CLIENTS = [
-  { name: 'Client Name 1', role: 'PLACEHOLDER - your role for them', work: 'Tag · Tag · Tag', logo: '/placeholders/logo.svg' },
-  { name: 'Client Name 2', role: 'PLACEHOLDER - your role for them', work: 'Tag · Tag · Tag', logo: '/placeholders/logo.svg' },
-  { name: 'Client Name 3', role: 'PLACEHOLDER - your role for them', work: 'Tag · Tag · Tag' },
-]
-
 // Three photos of you, fanned. Small copies are fine - the fan shows them under 100px.
 const PHOTOS = [profile.avatarSrc, profile.hero.portraitSrc, `${profile.avatarSrc}?3`]
 
@@ -75,7 +68,7 @@ function CardHead({
     <header className="bento__head">
       <span className="bento__label">
         <span className="bento__icon">
-          <Icon size={20} weight="fill" aria-hidden="true" />
+          <Icon size={20} weight="regular" aria-hidden="true" />
         </span>
         <h3 className="bento__title">{title}</h3>
       </span>
@@ -120,11 +113,9 @@ export default function HomeBento() {
         <CardHead Icon={Robot} title="AI Builds" desc="Apps I vibe code with Claude Code, like my RGB Library." />
         <div className="bento__media bento__reel" aria-hidden="true">
           <div className="bento__reel-track">
-            {[...PROJECT_SHOTS, ...PROJECT_SHOTS].map((f, i) => (
-              <span key={i} className="bento__shot">
-                <img src={thumbSrc(f)} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} decoding="async" />
-              </span>
-            ))}
+            <span className="bento__shot">
+              <img src="/home/samples-rgblibrary.jpeg" alt="" loading="lazy" decoding="async" />
+            </span>
           </div>
         </div>
       </Link>
@@ -173,7 +164,7 @@ export default function HomeBento() {
           {OFFERS.map(({ Icon, title, note }, i) => (
             <li key={title} className="bento__offer" style={{ '--i': i } as React.CSSProperties}>
               <span className="bento__offer-tile">
-                <Icon size={15} weight="duotone" aria-hidden="true" />
+                <Icon size={16} weight="regular" aria-hidden="true" />
               </span>
               <span className="bento__offer-text">
                 <span className="bento__offer-title">{title}</span>
@@ -185,29 +176,6 @@ export default function HomeBento() {
             </li>
           ))}
         </ul>
-      </Link>
-
-      {/* Testimonials: client cards drifting up a clipped column. */}
-      <Link to="/testimonials" className="bento__card bento__card--quotes">
-        <CardHead Icon={Quotes} title="Testimonials" desc="PLACEHOLDER - one line on your clients." />
-        <div className="bento__media bento__reviews" aria-hidden="true">
-          <div className="bento__reviews-track">
-            {[...CLIENTS, ...CLIENTS].map((c, i) => (
-              <span key={i} className="bento__review">
-                <span className="bento__review-top">
-                  {c.logo ? (
-                    <img src={c.logo} alt="" width={18} height={18} />
-                  ) : (
-                    <Quotes size={14} weight="fill" />
-                  )}
-                  <b>{c.name}</b>
-                </span>
-                <span className="bento__review-role">{c.role}</span>
-                <span className="bento__review-work">{c.work}</span>
-              </span>
-            ))}
-          </div>
-        </div>
       </Link>
     </nav>
   )

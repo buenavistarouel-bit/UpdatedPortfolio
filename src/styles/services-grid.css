@@ -77,12 +77,12 @@
   font-size: var(--fs-eyebrow);
   font-weight: 600;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--ink-eyebrow);
 }
 .sgrid__method-title {
   font-size: clamp(22px, 1.6vw, 30px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.08;
   color: var(--ink);
@@ -134,7 +134,7 @@
   border-radius: 50%;
   background: var(--orange);
   box-shadow: 0 0 10px rgba(255, 122, 26, 0.9);
-  animation: sgrid-hop 2.4s var(--ease-out) infinite;
+  animation: none;
   animation-delay: calc(var(--i, 1) * 0.8s);
 }
 @keyframes sgrid-hop {
@@ -149,7 +149,7 @@
   right: 8px;
   top: -6px;
   font-size: 66px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
   color: var(--ink-ghost);
@@ -165,7 +165,7 @@
   background: rgba(255, 122, 26, 0.14);
   color: var(--orange);
   box-shadow: inset 0 0 0 1px rgba(255, 122, 26, 0.28);
-  animation: sgrid-lit 2.4s var(--ease-out) infinite;
+  animation: none;
   animation-delay: calc(var(--i, 0) * 0.8s);
 }
 @keyframes sgrid-lit {
@@ -176,7 +176,7 @@
 .sgrid__stage-label {
   margin-top: 8px;
   font-size: clamp(18px, 1.2vw, 22px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
@@ -220,7 +220,7 @@
 }
 .sgrid__offers-title {
   font-size: clamp(16px, 1.15vw, 20px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--navy);
 }
@@ -248,7 +248,7 @@
   padding-top: 4px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: normal;
   color: var(--orange-ink);
 }
 .sgrid__chip {
@@ -257,9 +257,9 @@
   padding: 4px 9px;
   border-radius: var(--radius-pill);
   font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--orange-ink);
   background: rgba(255, 122, 26, 0.12);
   box-shadow: inset 0 0 0 1px rgba(255, 122, 26, 0.22);
@@ -307,12 +307,12 @@
   font-size: var(--fs-eyebrow);
   font-weight: 600;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange-ink);
 }
 .sgrid__flow-title {
   font-size: clamp(20px, 1.5vw, 28px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--navy);

@@ -74,13 +74,13 @@
   font-size: var(--fs-eyebrow);
   font-weight: 600;
   letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--orange-ink);
 }
 
 .view__title {
   font-size: var(--fs-h2);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: var(--ls-display);
   line-height: var(--lh-heading);
   color: var(--navy);

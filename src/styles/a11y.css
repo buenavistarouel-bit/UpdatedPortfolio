@@ -83,7 +83,7 @@
 }
 .a11y__title {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 .a11y__close {
@@ -107,8 +107,8 @@
   margin-bottom: 6px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: color-mix(in srgb, var(--cream) 55%, transparent);
 }
 .a11y__sizes {
@@ -123,7 +123,7 @@
   border-radius: 10px;
   color: var(--cream);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }

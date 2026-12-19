@@ -40,7 +40,7 @@
   align-items: flex-start;
   font-family: var(--font-display);
   font-size: clamp(30px, 3.5vw, 72px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: var(--ls-display);
   line-height: 1.06;
   color: var(--navy);

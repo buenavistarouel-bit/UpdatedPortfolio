@@ -37,7 +37,7 @@
   margin: 0;
   max-width: 26ch;
   font-size: clamp(19px, min(1.75vw, 3.1vh), 32px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.22;
   letter-spacing: -0.022em;
   color: var(--navy);
@@ -53,7 +53,7 @@
   color: var(--muted);
   flex: 0 0 auto;
 }
-.agrid__note strong { color: var(--navy); font-weight: 700; }
+.agrid__note strong { color: var(--navy); font-weight: 600; }
 .agrid__link {
   color: var(--navy);
   font-weight: 600;
@@ -126,15 +126,15 @@
 
 .agrid__cap-title {
   font-size: clamp(13px, min(1vw, 1.85vh), 17px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.012em;
   line-height: 1.25;
   color: var(--navy);
 }
 .agrid__cap-index {
   font-size: clamp(10.5px, 0.68vw, 12px);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: normal;
   color: var(--line-strong);
   transition: color 220ms var(--ease-out);
 }
@@ -211,7 +211,7 @@
 .agrid__cell-title {
   display: block;
   font-size: clamp(12px, 0.8vw, 14.5px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.008em;
   line-height: 1.2;
   color: var(--navy);
@@ -219,8 +219,8 @@
 .agrid__cell-meta {
   font-size: clamp(10px, 0.62vw, 11.5px);
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--muted);
 }
 

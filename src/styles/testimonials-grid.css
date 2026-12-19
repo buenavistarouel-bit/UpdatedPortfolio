@@ -120,15 +120,15 @@
 }
 .tgrid__cover-kicker {
   font-size: clamp(14px, 1.05vw, 18px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.012em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 .tgrid__cover-sub {
   font-size: clamp(11px, 0.7vw, 12.5px);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
   color: rgba(255, 255, 255, 0.72);
 }
 
@@ -209,7 +209,7 @@
 .tgrid__pick-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .tgrid__pick-kicker {
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.005em;
   white-space: nowrap;
   overflow: hidden;
@@ -218,8 +218,8 @@
 .tgrid__pick-meta {
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-transform: none;
 }
 .tgrid__pick.is-active .tgrid__pick-meta { color: var(--orange-ink); }
 
@@ -238,7 +238,7 @@
 .tgrid__ledger-head { display: flex; flex-direction: column; gap: 2px; flex: 0 0 auto; }
 .tgrid__ledger-title {
   font-size: clamp(18px, 1.5vw, 26px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: var(--ls-display);
   color: var(--navy);
@@ -286,7 +286,7 @@
   top: 50%;
   transform: translateY(-50%);
   font-size: clamp(56px, 6vw, 96px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.04em;
   color: var(--navy);
@@ -327,7 +327,7 @@
 }
 .tgrid__client-name {
   font-size: clamp(16px, min(1.3vw, 2.45vh), 23px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.15;
   color: var(--navy);
@@ -336,9 +336,9 @@
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   font-size: clamp(10.5px, min(0.74vw, 1.35vh), 12.5px);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
   color: var(--orange-ink);
   background: rgba(255, 122, 26, 0.10);
   box-shadow: inset 0 0 0 1px rgba(255, 122, 26, 0.22);
