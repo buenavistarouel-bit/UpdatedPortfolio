@@ -13,7 +13,10 @@ import {
   AddressBook,
   Globe,
   AppWindow,
+  FilmStrip,
+  Play,
 } from '@/components/slab'
+import FilmPlayer from './FilmPlayer'
 import { mySites, type Funnel } from '@/data/funnels'
 import { profile } from '@/data/profile'
 
@@ -158,6 +161,22 @@ export default function HomeBento() {
       </Link>
 
       {/* Services: the five offers as a compact index. */}
+      <FilmPlayer className="bento__card bento__card--film">
+        <span className="bento__head">
+          <span className="bento__label">
+            <span className="bento__icon">
+              <FilmStrip size={16} weight="regular" aria-hidden="true" />
+            </span>
+            <span className="bento__title">Film</span>
+          </span>
+          <span className="bento__desc">My work in 26 seconds.</span>
+        </span>
+        <span className="bento__media bento__film" aria-hidden="true">
+          <img src="/film/poster-wide.jpg" alt="" loading="lazy" />
+          <span className="bento__film-play"><Play size={18} weight="fill" /></span>
+        </span>
+      </FilmPlayer>
+
       <Link to="/services" className="bento__card bento__card--services">
         <CardHead Icon={Stack} title="Services" desc="What I build for businesses that run on GHL." />
         <ul className="bento__media bento__offers" role="list">

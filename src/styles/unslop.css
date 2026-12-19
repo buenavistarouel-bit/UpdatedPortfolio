@@ -36,7 +36,7 @@
 
 /* With Testimonials hidden, Services takes the rest of the bottom row. */
 @media (min-width: 1100px) {
-  .bento__card--services { grid-column: span 3; }
+  .bento__card--services { grid-column: span 2; }
 }
 
 /* The CTA keeps its size and never gets pushed off the panel edge. */
@@ -90,3 +90,52 @@
   .agrid__jaxon--desk { display: none; }
   .agrid__jaxon--mob { position: absolute; left: 8%; bottom: 0; height: 70%; aspect-ratio: 2 / 3; }
 }
+
+/* Film card on Home: a button that opens the portfolio film. */
+.bento__card--film,
+.htile--film { font: inherit; text-align: left; cursor: pointer; }
+.htile--film { padding: 0; border: 0; background: none; }
+.bento__film { display: block; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); }
+.bento__film img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bento__film-play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+}
+.htile--film .htile__img { object-fit: cover; }
+
+.film {
+  margin: auto;
+  width: min(1100px, 92vw);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #000;
+  overflow: visible;
+}
+.film--tall { width: min(420px, 92vw); }
+.film::backdrop { background: rgba(6, 12, 26, 0.78); }
+.film__video { display: block; width: 100%; height: auto; max-height: 86vh; border-radius: 16px; }
+.film__close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--navy);
+  cursor: pointer;
+}
+.film__close:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Stack, Coffee } from '@/components/slab'
 import { profile } from '@/data/profile'
 import QuickMenu from './QuickMenu'
+import FilmPlayer from './FilmPlayer'
 
 /**
  * Home on a phone, the parts the rail and the bento used to carry:
@@ -80,6 +81,16 @@ export function HomeExplore() {
             </Link>
           </li>
         ))}
+        <li>
+          <FilmPlayer className="htile htile--film">
+            <span className="htile__media"><img className="htile__img" src="/film/poster-wide.jpg" alt="" loading="lazy" /></span>
+            <span className="htile__body">
+              <span className="htile__n">Film</span>
+              <span className="htile__title">My work in 26 seconds</span>
+              <span className="htile__desc">Tap to play, sound on.</span>
+            </span>
+          </FilmPlayer>
+        </li>
       </ul>
     </>
   )
