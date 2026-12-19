@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { ArrowUpRight, Cpu, GraduationCap, MapPin } from '@/components/slab'
 import { profile } from '@/data/profile'
 
@@ -52,6 +52,26 @@ const CAPABILITIES: Capability[] = [
     marks: [CLAUDE, REACT, VITE],
   },
 ]
+
+/** Jaxon, the mascot, one image per pose. A click moves to the next one. */
+const JAXON_POSES = ['wave', 'point', 'thumbs-up', 'celebrate', 'present', 'think', 'walk', 'sit', 'idle']
+const preloadPoses = () => JAXON_POSES.forEach((n) => { new Image().src = `/jaxon/${n}.webp` })
+
+function Jaxon() {
+  const [pose, setPose] = useState(0)
+  return (
+    <button
+      type="button"
+      className="agrid__jaxon"
+      onPointerEnter={preloadPoses}
+      onFocus={preloadPoses}
+      onClick={() => setPose((i) => (i + 1) % JAXON_POSES.length)}
+      aria-label="Jaxon, my mascot. Show the next pose"
+    >
+      <img src={`/jaxon/${JAXON_POSES[pose]}.webp`} alt="" decoding="async" />
+    </button>
+  )
+}
 
 export default function AboutGrid() {
   return (
@@ -158,6 +178,7 @@ export default function AboutGrid() {
             width={400}
             height={400}
           />
+          <Jaxon />
         </div>
       </div>
     </section>
